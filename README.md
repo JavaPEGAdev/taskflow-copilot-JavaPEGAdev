@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # `taskflow-api` — la API REST completa
 
 El proyecto de referencia de la semana de GitHub Copilot: lo recibes **ya terminado**, en su
@@ -210,3 +211,6 @@ y te manda a revisar si el demonio está encendido, que no era el problema.
   UI estática mínima (login, proyectos, tareas) desde `src/main/resources/static/`, abierta en
   `SecurityConfig` con un `permitAll()` para `/`, `/*.html`, `/css/**` y `/js/**`; sin él, con el
   `anyRequest().authenticated()`, hasta el CSS respondería `401`.
+=======
+# taskflow-copilot-JavaPEGAdev
+>>>>>>> 419800949f9f090ce75d7f9b52e7f2549216b0c5
