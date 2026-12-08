@@ -1,0 +1,12 @@
+ specs/overdue.md                                   | 42 ++++++++++++++++++++++
+ .../com/taskflow/controller/TaskController.java    |  8 +++++
+ .../java/com/taskflow/service/TaskService.java     |  8 +++++
+ .../com/taskflow/slice/TaskControllerTest.java     | 22 ++++++++++++
+ .../java/com/taskflow/unit/TaskServiceTest.java    | 29 +++++++++++++++
+ 5 files changed, 109 insertions(+)
+22	0	src/test/java/com/taskflow/slice/TaskControllerTest.java
+29	0	src/test/java/com/taskflow/unit/TaskServiceTest.java
+
++    /** GET /tasks/overdue — tareas vencidas ordenadas por fecha límite ascendente. */
++    /** Lista solo tareas vencidas, de la más antigua a la más reciente. */
+
