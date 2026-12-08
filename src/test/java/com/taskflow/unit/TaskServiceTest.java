@@ -155,6 +155,37 @@ class TaskServiceTest {
     }
 
     @Nested
+    @DisplayName("sinResponsable")
+    class SinResponsable {
+
+        @Test
+        void sinResponsable_filtraYOrdenaPorFechaConNulosAlFinal() throws TaskValidationException {
+            Task fechaDiezDias = tareaConFechaYAssignee(1L, "Fecha diez días",
+                    LocalDate.now().plusDays(10), null);
+            Task conResponsable = tareaConFechaYAssignee(2L, "Con responsable",
+                    LocalDate.now().plusDays(1), 5L);
+            Task sinFecha = tarea(3L, "Sin fecha", null);
+            Task fechaDosDias = tareaConFechaYAssignee(4L, "Fecha dos días",
+                    LocalDate.now().plusDays(2), null);
+            when(repository.findAll()).thenReturn(List.of(
+                    fechaDiezDias, conResponsable, sinFecha, fechaDosDias));
+
+            List<Task> resultado = service.sinResponsable();
+
+            assertEquals(List.of(4L, 1L, 3L), resultado.stream().map(Task::getId).toList());
+        }
+
+        @Test
+        void sinResponsable_sinTareasSinResponsable_devuelveListaVacia() {
+            when(repository.findAll()).thenReturn(List.of(
+                    tarea(1L, "Con responsable uno", 5L),
+                    tarea(2L, "Con responsable dos", 6L)));
+
+            assertEquals(List.of(), service.sinResponsable());
+        }
+    }
+
+    @Nested
     @DisplayName("eliminar")
     class Eliminar {
 
@@ -191,5 +222,10 @@ class TaskServiceTest {
     private Task tareaConFecha(Long id, String title, TaskStatus status, LocalDate dueDate)
             throws TaskValidationException {
         return new Task(id, title, "desc", status, Priority.MED, PROYECTO, 5L, dueDate);
+    }
+
+    private Task tareaConFechaYAssignee(Long id, String title, LocalDate dueDate, Long assigneeId)
+            throws TaskValidationException {
+        return new Task(id, title, "desc", TaskStatus.TODO, Priority.MED, PROYECTO, assigneeId, dueDate);
     }
 }
