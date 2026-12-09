@@ -1,7 +1,11 @@
 package com.taskflow.mapper;
 
 import com.taskflow.dto.ProjectResponse;
+import com.taskflow.dto.ProjectSummaryResponse;
 import com.taskflow.model.Project;
+import com.taskflow.model.TaskStatus;
+
+import java.util.Map;
 
 /**
  * ProjectMapper — puente DTO &lt;-&gt; dominio del lado Project. Estático, a mano, sin MapStruct.
@@ -20,5 +24,12 @@ public final class ProjectMapper {
     public static ProjectResponse aResponse(Project p) {
         return new ProjectResponse(p.getId(), p.getName(), p.getDescription(),
                 p.getOwnerId(), p.getCreatedAt());
+    }
+
+    /** Mapea el resumen calculado del proyecto a su DTO de salida. */
+    public static ProjectSummaryResponse aResumen(Project proyecto, long totalTareas,
+                                                   Map<TaskStatus, Long> porEstado, long vencidas) {
+        return new ProjectSummaryResponse(proyecto.getId(), proyecto.getName(),
+                totalTareas, porEstado, vencidas);
     }
 }
