@@ -1,6 +1,8 @@
 <<<<<<< HEAD
 # `taskflow-api` — la API REST completa
 
+[![Architecture-diagram.png](https://i.postimg.cc/L5j3jkBG/Architecture-diagram.png)](https://postimg.cc/YLqFHWPx)
+
 El proyecto de referencia de la semana de GitHub Copilot: lo recibes **ya terminado**, en su
 versión **v3.0**, para leerlo, correrlo y trabajar sobre él con Copilot. A diferencia del resto
 del repositorio —donde cada carpeta aísla **un** concepto— aquí conviven todos a la vez, que es
