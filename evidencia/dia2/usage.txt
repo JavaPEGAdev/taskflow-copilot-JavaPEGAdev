@@ -1,5 +1,5 @@
-Plan       ■■■■■■■■■■■■■■■■■■■■ 1% used • resets in 23 days
-           21 / 1,500 AIC
+Plan       ■■■■■■■■■■■■■■■■■■■■ 3% used • resets in 21 days
+           51 / 1,500 AIC
 --- al empezar el dia (MP-2) ---
 Plan       ■■■■■■■■■■■■■■■■■■■■ 0% used • resets in 23 days
            9 / 1,500 AIC
