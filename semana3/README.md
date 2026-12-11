@@ -1,14 +1,8 @@
 # Proyecto final · Semana 3 · GitHub Copilot
 
-> Plantilla del documento del proyecto final. Se copia a `semana3/README.md` de tu repo
-> `taskflow-copilot-javapegadev` y se llena **con datos de tu repo**: cada sección dice de dónde
-> sale cada valor. Borra las líneas que empiezan con `>` cuando termines.
-
 **Alumno:** `JOSE PILLADO` · **Usuario de GitHub:** `javapegadev`
 
 ## 1. Qué construí
-
-> Marca **una** fila con `x` y borra las otras dos.
 
 | | Feature | Especificación |
 |---|---|---|
@@ -18,12 +12,9 @@
 
 - **URL del PR (mergeado):** `https://github.com/javapegadev/taskflow-copilot-javapegadev/pull/5`
 - **Commit del merge en `main`:** `Merge pull request #10 from JavaPEGAdev/feature/progress`
-- **Comentarios de Copilot code review:** `cero referencia -> https://github.com/JavaPEGAdev/taskflow-copilot-JavaPEGAdev/pull/10`
+- **Comentarios de Copilot code review:** `0`
 
 ## 3. Cómo lo hice
-
-> Una fila por paso. La columna «Evidencia» apunta a un archivo de esta carpeta o a un comando que
-> cualquiera puede repetir.
 
 | Paso | Qué hice | Evidencia |
 |---|---|---|
@@ -36,12 +27,6 @@
 
 ## 4. Qué hizo el agente y qué corregí yo
 
-> Una fila por cada cosa que **no** quedó como la pedía la spec o la checklist: la encontró el
-> revisor, Copilot code review, un test, `verificar.ps1` o tú leyendo el diff. Si el agente la
-> corrigió con un prompt tuyo, dilo; si la corregiste a mano, también. Los hallazgos **falsos**
-> (el revisor o Copilot pidieron algo que no hacía falta) también van: en «Qué hizo mal» escribe lo que
-> pidieron y en «Cómo quedó» cómo comprobaste que era falso.
-
 | # | Qué hizo mal el agente (archivo) | Quién lo detectó | Cómo quedó corregido |
 |---|---|---|---|
 | 1 | `El único hallazgo de la tabla (#1) ya está cubierto por `ProgresoProyectosIntegrationTest`: verifica el 401 sin token y que el progreso cambie tras el PATCH a `DONE`. No modifiqué tests que ya estaban en `main`. `mvn -q test` pasó.` | `se ejecuto la skill de revisor` |
@@ -49,10 +34,6 @@
 **Lo que el agente hizo bien a la primera** (una o dos líneas): `corrió la suite de pruebas para verificar si algún test fallaba, depués checo si tenía que modificar algún archivo y al detectar que no era necesario los dejo sin modificaciones`
 
 ## 5. Comprobaciones REST
-
-> Pega completa la salida de
-> `pwsh -NoProfile -File .github/skills/verificar-taskflow/verificar.ps1` en la rama `main` después
-> del merge (la última línea es `RESULTADO:`).
 
 ```text
 Repositorio: C:\Users\52555\taskflow-copilot-JavaPEGAdev
