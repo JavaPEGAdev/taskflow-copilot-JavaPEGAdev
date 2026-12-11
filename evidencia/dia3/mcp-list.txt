@@ -1,6 +1,6 @@
 User servers:
   playwright (local)
-  taskflow (local)
+  taskflow (local, disabled)
 
 Builtin servers:
   computer-use (local, disabled)
