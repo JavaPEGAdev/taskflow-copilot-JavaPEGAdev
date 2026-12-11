@@ -1,12 +1,96 @@
- specs/overdue.md                                   | 42 ++++++++++++++++++++++
- .../com/taskflow/controller/TaskController.java    |  8 +++++
- .../java/com/taskflow/service/TaskService.java     |  8 +++++
- .../com/taskflow/slice/TaskControllerTest.java     | 22 ++++++++++++
- .../java/com/taskflow/unit/TaskServiceTest.java    | 29 +++++++++++++++
- 5 files changed, 109 insertions(+)
-22	0	src/test/java/com/taskflow/slice/TaskControllerTest.java
-29	0	src/test/java/com/taskflow/unit/TaskServiceTest.java
+ .classpath                                         |   97 +-
+ .github/agents/revisor.agent.md                    |   53 -
+ .github/agents/tester.agent.md                     |   46 -
+ .github/skills/crear-endpoint-taskflow/SKILL.md    |   71 -
+ .../skills/crear-endpoint-taskflow/plantillas.md   |  215 --
+ .github/skills/verificar-taskflow/SKILL.md         |   44 -
+ .../skills/verificar-taskflow/casos-progress.ps1   |   48 -
+ .github/skills/verificar-taskflow/verificar.ps1    |  217 ---
+ .project                                           |   11 -
+ .settings/org.eclipse.core.resources.prefs         |    2 -
+ .settings/org.eclipse.jdt.apt.core.prefs           |    2 -
+ .settings/org.eclipse.jdt.core.prefs               |   12 -
+ .vscode/mcp.json                                   |   17 -
+ .vscode/settings.json                              |    3 -
+ README.md                                          |    2 -
+ evidencia/dia2/comprobacion.txt                    |    3 -
+ evidencia/dia2/pr.txt                              |    1 -
+ evidencia/dia2/suite-main.txt                      |    4 -
+ evidencia/dia2/usage.txt                           |    5 -
+ evidencia/dia3/conteos.txt                         |    4 -
+ evidencia/dia3/integrador.md                       |  187 --
+ evidencia/dia3/issue-summary.txt                   |    1 -
+ evidencia/dia3/mcp-list-inicio.txt                 |    4 -
+ evidencia/dia3/mcp-list.txt                        |    8 -
+ evidencia/dia3/playwright-tarea.txt                |    5 -
+ evidencia/dia3/playwright.md                       | 1528 ---------------
+ evidencia/dia4/revision.md                         | 1427 --------------
+ evidencia/dia4/revisor-no-edita.md                 |  201 --
+ evidencia/dia4/summary-sesion.md                   | 2051 --------------------
+ evidencia/dia4/summary.diff                        |  283 ---
+ evidencia/dia4/tester-sesion.md                    |  475 -----
+ evidencia/dia4/verificar-sesion.md                 |  112 --
+ evidencia/dia4/verificar.txt                       |   15 -
+ issues/summary.md                                  |   65 -
+ semana3/README.md                                  |   72 -
+ semana3/correccion-revision.md                     |  678 -------
+ semana3/creditos.txt                               |    2 -
+ semana3/proyecto-final.diff                        |  251 ---
+ semana3/revision.md                                | 1524 ---------------
+ semana3/sesion-implementacion.md                   | 1814 -----------------
+ specs/overdue.md                                   |    2 +-
+ specs/progress.md                                  |   96 -
+ specs/summary.md                                   |   65 -
+ specs/unassigned.md                                |   50 -
+ .../com/taskflow/controller/ProjectController.java |   11 -
+ .../com/taskflow/controller/ReportController.java  |   30 -
+ .../com/taskflow/controller/TaskController.java    |    8 -
+ .../com/taskflow/dto/ProjectProgressResponse.java  |   13 -
+ .../com/taskflow/dto/ProjectSummaryResponse.java   |   14 -
+ .../java/com/taskflow/mapper/ProjectMapper.java    |   19 -
+ .../java/com/taskflow/service/ProjectService.java  |   43 -
+ .../java/com/taskflow/service/TaskService.java     |    8 -
+ .../integration/ProjectSummarySecurityTest.java    |   26 -
+ .../slice/ProgresoProyectosControllerTest.java     |   54 -
+ .../slice/ProjectSummaryControllerTest.java        |   65 -
+ .../com/taskflow/slice/TaskControllerTest.java     |   19 -
+ .../unit/ProgresoProyectosServiceTest.java         |   69 -
+ .../taskflow/unit/ProjectSummaryServiceTest.java   |   68 -
+ .../java/com/taskflow/unit/TaskServiceTest.java    |   36 -
+ taskflow-mcp/pom.xml                               |   83 -
+ .../src/main/java/com/taskflow/mcp/NuevaTarea.java |   18 -
+ .../src/main/java/com/taskflow/mcp/Prioridad.java  |   14 -
+ .../src/main/java/com/taskflow/mcp/Proyecto.java   |   13 -
+ .../src/main/java/com/taskflow/mcp/Tarea.java      |   24 -
+ .../main/java/com/taskflow/mcp/TaskflowClient.java |  127 --
+ .../java/com/taskflow/mcp/TaskflowException.java   |   18 -
+ .../com/taskflow/mcp/TaskflowMcpApplication.java   |   24 -
+ .../main/java/com/taskflow/mcp/TaskflowTools.java  |   99 -
+ .../src/main/java/com/taskflow/mcp/Vencidas.java   |   35 -
+ .../src/main/resources/application.properties      |   28 -
+ .../java/com/taskflow/mcp/TaskflowClientTest.java  |  129 --
+ .../java/com/taskflow/mcp/TaskflowToolsTest.java   |   78 -
+ .../test/java/com/taskflow/mcp/VencidasTest.java   |   58 -
+ 73 files changed, 41 insertions(+), 12963 deletions(-)
+0	26	src/test/java/com/taskflow/integration/ProjectSummarySecurityTest.java
+0	54	src/test/java/com/taskflow/slice/ProgresoProyectosControllerTest.java
+0	65	src/test/java/com/taskflow/slice/ProjectSummaryControllerTest.java
+0	19	src/test/java/com/taskflow/slice/TaskControllerTest.java
+0	69	src/test/java/com/taskflow/unit/ProgresoProyectosServiceTest.java
+0	68	src/test/java/com/taskflow/unit/ProjectSummaryServiceTest.java
+0	36	src/test/java/com/taskflow/unit/TaskServiceTest.java
+0	26	src/test/java/com/taskflow/integration/ProjectSummarySecurityTest.java
+0	54	src/test/java/com/taskflow/slice/ProgresoProyectosControllerTest.java
+0	65	src/test/java/com/taskflow/slice/ProjectSummaryControllerTest.java
+0	19	src/test/java/com/taskflow/slice/TaskControllerTest.java
+0	69	src/test/java/com/taskflow/unit/ProgresoProyectosServiceTest.java
+0	68	src/test/java/com/taskflow/unit/ProjectSummaryServiceTest.java
+0	36	src/test/java/com/taskflow/unit/TaskServiceTest.java
 
-+    /** GET /tasks/overdue — tareas vencidas ordenadas por fecha límite ascendente. */
-+    /** Lista solo tareas vencidas, de la más antigua a la más reciente. */
+-            if (tarea.estaVencida()) {
+-                .sorted(TaskOrders.POR_FECHA)
+
+
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
 
